@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【限時清倉】旗艦手機 1 折起 - 官方授權專賣店</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-red {
+            0%, 100% { background-color: #ef4444; }
+            50% { background-color: #b91c1c; }
+        }
+        .urgent-banner {
+            animation: pulse-red 2s infinite;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- 頂部緊急通知 -->
+    <div class="urgent-banner text-white text-center py-2 text-sm font-bold sticky top-0 z-50">
+        🔥 全台限時限量 50 組，售完即恢復原價 NT$32,900！
+    </div>
+
+    <!-- 導覽列 -->
+    <nav class="bg-white shadow-md p-4 flex justify-between items-center">
+        <div class="text-2xl font-black text-red-600">GlobalShop</div>
+        <div class="space-x-4 text-gray-600 text-sm hidden md:block">
+            <span>官方正品</span>
+            <span>貨到付款</span>
+            <span>七天鑑賞期</span>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto bg-white shadow-2xl overflow-hidden mt-4 mb-10">
+        <!-- 主圖 -->
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&q=80&w=800" alt="手機圖片" class="w-full h-auto">
+            <div class="absolute bottom-4 left-4 bg-red-600 text-white px-4 py-2 rounded-full font-bold">
+                驚爆價 1.2 折
+            </div>
+        </div>
+
+        <!-- 價格與標題 -->
+        <div class="p-6 border-b">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">【2024 最新旗艦】Pro Max 1TB 頂規版 - 庫存清倉出清（附原廠保固）</h1>
+            <div class="flex items-center space-x-4">
+                <span class="text-4xl font-extrabold text-red-600">NT$ 1,999</span>
+                <span class="text-gray-400 line-through">NT$ 32,900</span>
+                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">省下 $30,901</span>
+            </div>
+            
+            <!-- 倒數計時 -->
+            <div class="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-center">
+                <p class="text-red-600 font-bold mb-2">活動即將結束，請盡快下單：</p>
+                <div class="flex justify-center space-x-2 text-2xl font-mono" id="timer">
+                    <span class="bg-gray-800 text-white p-2 rounded">00</span>
+                    <span>:</span>
+                    <span class="bg-gray-800 text-white p-2 rounded" id="min">14</span>
+                    <span>:</span>
+                    <span class="bg-gray-800 text-white p-2 rounded" id="sec">59</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 產品特色 -->
+        <div class="p-6 space-y-4 border-b">
+            <h2 class="text-lg font-bold border-l-4 border-red-600 pl-2">為什麼這麼便宜？</h2>
+            <p class="text-gray-600 leading-relaxed italic">
+                「我們是品牌長期合作的物流商，因包裝輕微受損無法進入實體通路。現在為了快速清倉，我們直接跳過中間商，以成本價回饋台灣消費者！」
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center space-x-2 text-sm text-green-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    <span>官方原廠一年保固</span>
+                </div>
+                <div class="flex items-center space-x-2 text-sm text-green-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    <span>貨到付款，開箱驗貨再付錢</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下單區域 -->
+        <div id="order-form" class="p-6 bg-gray-50">
+            <h2 class="text-xl font-bold mb-6 text-center">填寫資料即可訂購</h2>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">收件人姓名</label>
+                        <input type="text" class="mt-1 block w-full p-2 border rounded shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="請輸入姓名">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">聯絡電話</label>
+                        <input type="tel" class="mt-1 block w-full p-2 border rounded shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="09XX-XXX-XXX">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">配送地址</label>
+                    <input type="text" class="mt-1 block w-full p-2 border rounded shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="請輸入完整收件地址">
+                </div>
+                <button onclick="submitOrder()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-lg text-xl shadow-lg transition duration-300">
+                    立即搶購（僅剩 7 組）
+                </button>
+            </div>
+        </div>
+
+        <!-- 虛假評論區 -->
+        <div class="p-6 bg-white border-t">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-bold text-xl text-gray-800">最新買家評論 (1,248)</h3>
+                <span class="text-sm text-blue-600 cursor-pointer">按時間排序 ↓</span>
+            </div>
+            
+            <div class="space-y-8" id="reviews-container">
+                <!-- 評論 1 -->
+                <div class="flex space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-500 flex-shrink-0">王</div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-800">王*明</span>
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="bg-gray-100 text-gray-400 text-[10px] px-1 rounded">已購用戶</span>
+                        </div>
+                        <p class="text-gray-600 mt-1">一開始真的很擔心是假的，但看到可以貨到付款就試試看。結果今天快遞送來，現場拆開檢查真的有手機！這價錢真的太扯了，我要再幫老婆訂一支。</p>
+                        <div class="mt-2 flex space-x-2 overflow-hidden">
+                            <div class="w-20 h-20 bg-gray-200 rounded shimmer"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">1分鐘前 · 來自台北市</p>
+                    </div>
+                </div>
+
+                <!-- 評論 2 -->
+                <div class="flex space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center font-bold text-green-500 flex-shrink-0">陳</div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-800">陳*安</span>
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-gray-600 mt-1">出貨速度很快，下單兩天就收到了。雖然外盒真的有一點壓到，但裡面手機完全沒問題，已經開機使用了，速度超快！物超所值！</p>
+                        <p class="text-xs text-gray-400 mt-2">15分鐘前 · 來自台中市</p>
+                    </div>
+                </div>
+
+                <!-- 評論 3 -->
+                <div class="flex space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center font-bold text-pink-500 flex-shrink-0">林</div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-800">林*花</span>
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-gray-600 mt-1">本來想說兩千塊不到就算被騙也還好，沒想到真的收到正品...現在詐騙這麼多，這家真的是清流，推推推！</p>
+                        <p class="text-xs text-gray-400 mt-2">42分鐘前 · 來自高雄市</p>
+                    </div>
+                </div>
+
+                <!-- 評論 4 -->
+                <div class="flex space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center font-bold text-yellow-600 flex-shrink-0">阿</div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-800">阿*強</span>
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-gray-600 mt-1">搶到最後一組，超幸運！現在實體店面都要三萬多，這裡只要兩千，這種機會真的不是天天有。快遞大哥也很有耐心等我開箱。</p>
+                        <p class="text-xs text-gray-400 mt-2">1小時前 · 來自新竹縣</p>
+                    </div>
+                </div>
+
+                <!-- 評論 5 -->
+                <div class="flex space-x-4 border-t pt-6">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center font-bold text-purple-500 flex-shrink-0">S</div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-800">Sandra C.</span>
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="text-gray-600 mt-1">Great deal! Fast shipping to Tainan. Highly recommend to everyone who wants a new phone but has a budget.</p>
+                        <p class="text-xs text-gray-400 mt-2">2小時前 · 來自台南市</p>
+                    </div>
+                </div>
+
+                <!-- 更多評論按鈕（假） -->
+                <div class="text-center py-4">
+                    <button class="text-blue-600 text-sm font-bold hover:underline">查看更多評論 (還有 1,243 則)...</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-gray-800 text-center py-10 text-gray-400 text-xs">
+        <div class="max-w-4xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-left mb-8">
+            <div>
+                <h4 class="text-white font-bold mb-4">關於我們</h4>
+                <p>致力於為全球消費者提供最優質的庫存清倉產品。</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">服務條款</h4>
+                <ul class="space-y-2">
+                    <li>隱私政策</li>
+                    <li>退換貨須知</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">聯絡我們</h4>
+                <p>線上客服 24H 全天候服務</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">支付方式</h4>
+                <p>僅支援貨到付款</p>
+            </div>
+        </div>
+        <p>© 2024 Global Logistics Clearing Center. All rights reserved.</p>
+    </footer>
+
+    <!-- 浮動通知 -->
+    <div id="pop-up" class="fixed bottom-10 left-4 bg-white border shadow-xl p-3 rounded-lg flex items-center space-x-3 transition-opacity duration-500 opacity-0 pointer-events-none z-50">
+        <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        </div>
+        <div class="text-xs">
+            <p class="font-bold"><span id="pop-name">陳先生</span> 剛剛搶購成功</p>
+            <p class="text-gray-500">已省下 $30,901！ (剩餘 4 組)</p>
+        </div>
+    </div>
+
+    <script>
+        // 倒數計時功能
+        let minutes = 14;
+        let seconds = 59;
+        const minEl = document.getElementById('min');
+        const secEl = document.getElementById('sec');
+
+        setInterval(() => {
+            if (seconds > 0) {
+                seconds--;
+            } else if (minutes > 0) {
+                minutes--;
+                seconds = 59;
+            }
+            minEl.innerText = minutes.toString().padStart(2, '0');
+            secEl.innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // 假訂單彈出通知
+        const popup = document.getElementById('pop-up');
+        const popName = document.getElementById('pop-name');
+        const names = ['桃園 簡小姐', '嘉義 盧先生', '板橋 郭先生', 'Anonymous', '宜蘭 游小姐', '高雄 趙小姐'];
+
+        function showPopup() {
+            popName.innerText = names[Math.floor(Math.random() * names.length)];
+            popup.classList.remove('opacity-0');
+            setTimeout(() => {
+                popup.classList.add('opacity-0');
+            }, 3500);
+        }
+
+        setInterval(showPopup, 7000);
+        setTimeout(showPopup, 3000);
+
+        function submitOrder() {
+            const btn = event.target;
+            btn.innerText = "提交中...";
+            btn.disabled = true;
+            setTimeout(() => {
+                alert('【系統通知】由於目前搶購人數過多，系統暫時無法處理您的訂單。請稍後重新刷新頁面嘗試下單，或檢查您的通訊軟體是否有客服主動聯繫。');
+                btn.innerText = "立即搶購（僅剩 7 組）";
+                btn.disabled = false;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
